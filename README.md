@@ -1,0 +1,23 @@
+# 台灣大 AI 苗圃計畫（20261129）
+
+本專案用於規劃與開發 **台灣大 AI 苗圃計畫** 的課程教材與教學工具。
+
+## 專案架構
+
+```text
+twm-ai-nursery-20261129/
+├── AGENTS.md         # 專案核心規範、開工/收工工作流與安全邊界
+├── ANTIGRAVITY.md    # 精簡入口（指向 AGENTS.md）
+├── README.md         # 專案說明文件
+├── handoff.md        # 跨工作階段交接紀錄
+└── .gitignore        # Git 忽略清單（排除機密與暫存檔）
+```
+
+## 關聯資源
+
+- **GitHub Repository**（Public）：https://github.com/eduworksmart-boop/twm-ai-nursery-20261129
+- **Google Drive 專案資料夾**：[台灣大AI苗莆計畫20261129](https://drive.google.com/drive/folders/1Ea4p1vZ6cVKoTtJvGFsOV91zTqYDVqcq)（內含 `專案工作流程.md`）
+
+## 注意事項
+
+- 本倉庫為 **公開（Public）Repository**，提交任何教材、範例或程式前，請務必確認不含 API Key、密碼或真實師生個資。
