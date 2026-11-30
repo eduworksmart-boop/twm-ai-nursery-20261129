@@ -11,15 +11,21 @@ twm-ai-nursery-20261129/
 ├── README.md         # 專案說明文件
 ├── handoff.md        # 跨工作階段交接紀錄
 ├── .gitignore        # Git 忽略清單（排除機密與暫存檔）
-└── docs/
-    └── curriculum-inventory-2025-2026.md  # 2025–2026 師培教材與計畫盤點基底
+├── docs/
+│   └── curriculum-inventory-2025-2026.md  # 2025–2026 師培教材與計畫盤點基底
+├── plans/
+│   ├── 115學年度_重溪國小_AI苗圃陪跑計畫_開課計畫與經費表.md
+│   └── 115學年度_重溪國小_AI苗圃陪跑計畫_贊助合作協議書暨開課計畫.docx
+└── rdq/
+    └── RDQ-spec-twm-ai-nursery-plan-20261130.md  # RDQ 需求規格卡
 ```
 
 ## 關聯資源
 
 - **GitHub Repository**（Public）：https://github.com/eduworksmart-boop/twm-ai-nursery-20261129
-- **Google Drive 專案資料夾**：[台灣大AI苗莆計畫20261129](https://drive.google.com/drive/folders/1Ea4p1vZ6cVKoTtJvGFsOV91zTqYDVqcq)（內含 `專案工作流程.md`）
+- **Google Drive 專案資料夾**：[台灣大AI苗莆計畫20261129](https://drive.google.com/drive/folders/1Ea4p1vZ6cVKoTtJvGFsOV91zTqYDVqcq)（內含 `專案工作流程.md` 與套表計畫書）
 - **盤點參考筆記**：[`docs/curriculum-inventory-2025-2026.md`](./docs/curriculum-inventory-2025-2026.md)
+- **115 學年度開課計畫書**：[`plans/115學年度_重溪國小_AI苗圃陪跑計畫_開課計畫與經費表.md`](./plans/115學年度_重溪國小_AI苗圃陪跑計畫_開課計畫與經費表.md)
 
 ## 注意事項
 
