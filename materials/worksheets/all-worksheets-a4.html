@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>重溪國小 AI 苗圃陪跑計畫｜第 1–10 堂學生學習單 01–06（A4 列印版）</title>
+  <style>
+    :root {
+      --ink: #1f2937;
+      --muted: #4b5563;
+      --green: #166534;
+      --green-soft: #ecfdf5;
+      --amber: #92400e;
+      --amber-soft: #fffbeb;
+      --border: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      color: var(--ink);
+      background: #e2e8f0;
+      line-height: 1.4;
+      font-size: 12.8px;
+    }
+
+    .toolbar {
+      max-width: 210mm;
+      margin: 0 auto 16px;
+      padding: 12px 18px;
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar button {
+      background: #10b981;
+      color: #052e16;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 20px;
+      padding: 10mm 13mm;
+      background: #ffffff;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+    }
+
+    .sheet:last-child { page-break-after: auto; }
+
+    .header {
+      border-bottom: 2.5px solid var(--green);
+      padding-bottom: 5px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .header .tag {
+      display: inline-block;
+      background: var(--green);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 3px;
+    }
+
+    .header h1 { margin: 0; font-size: 17px; color: #064e3b; }
+
+    .meta-box {
+      font-size: 11.5px;
+      text-align: right;
+      white-space: nowrap;
+      color: var(--muted);
+    }
+
+    .section {
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 11px;
+      margin-bottom: 7px;
+    }
+
+    .section-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--green);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .badge-before { background: #fef3c7; color: #92400e; }
+    .badge-with { background: #dbeafe; color: #1e40af; }
+    .badge-after { background: #dcfce7; color: #166534; }
+
+    .line-input {
+      border-bottom: 1px dashed #64748b;
+      height: 20px;
+      margin: 3px 0;
+    }
+
+    .draw-box {
+      border: 1.5px dashed #94a3b8;
+      border-radius: 6px;
+      background: #f8fafc;
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #94a3b8;
+      font-size: 11.5px;
+      margin-top: 4px;
+    }
+
+    .draw-box.tall { min-height: 120px; }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+    ul.check-list { list-style: none; padding: 0; margin: 2px 0 0; }
+    ul.check-list li { margin-bottom: 3px; }
+
+    table.simple {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 3px;
+      font-size: 12px;
+    }
+
+    table.simple th, table.simple td {
+      border: 1px solid #94a3b8;
+      padding: 4px 6px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.simple th { background: #f1f5f9; font-weight: 700; }
+
+    .footer {
+      border-top: 1px solid #cbd5e1;
+      padding-top: 4px;
+      font-size: 10px;
+      color: #64748b;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    @page { size: A4; margin: 0; }
+
+    @media print {
+      body { background: #ffffff; padding: 0; }
+      .toolbar { display: none; }
+      .sheet { margin: 0; box-shadow: none; width: 210mm; height: 297mm; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <div>
+      <strong>重溪國小 115 學年度「AI 苗圃陪跑計畫」學生學習單 01–06（Codex 審修版）</strong>
+      <div style="font-size:12px; color:#cbd5e1;">統一對應：01(第1堂)｜02(第2堂)｜03(第3堂)｜04(第4–6堂)｜05(第7–8堂)｜06(第9–10堂)</div>
+    </div>
+    <button onclick="window.print()">🖨️ 列印全部 6 頁 A4 學習單</button>
+  </div>
+
+  <!-- 學習單 01 -->
+  <section class="sheet">
+    <div>
+      <div class="header">
+        <div>
+          <span class="tag">學習單 01｜第 1 堂</span>
+          <h1>任務紅綠燈、《AI 使用宣言》與《五大創作公約》</h1>
+        </div>
+        <div class="meta-box">
+          組別：重溪第 ____ 組（僅填組別代號）<br />
+          對話標題：____－第1堂－懷疑種子
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="badge badge-before">Before 不開 AI</span> 一、先想再問 ＆ 任務紅綠燈判準</div>
+        <div>1. 不查資料寫下 2 件校園動物觀察：① ________________________ ② ________________________</div>
+        <div style="margin-top:4px; padding:5px 8px; background:#f8fafc; border-radius:6px; border:1px solid #cbd5e1;">
+          <strong>🚦 任務紅綠燈</strong>：🔴 <strong>學習模式（先想先寫再用 AI）</strong>：查證、解釋、草圖發想 ／ 🟢 <strong>生產力模式（可協助但須標示查證）</strong>：標點排版、語音整理初稿
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="badge badge-with">With 工作站輪替</span> 二、懷疑種子 ＆ 牆頭草實驗紀錄</div>
+        <div>角色輪替（填代號）：提問手 ____ ／ 紀錄手 ____ ／ 查證手 ____</div>
+        <div>1. 搜尋結果 vs. ChatGPT 回答的 1 項不同處：____________________________________________</div>
+        <div>2. <strong>我採用／拒絕 AI 哪一個說法及理由</strong>：________________________________________________</div>
+        <div>3. 牆頭草實驗結論：□ 堅持同一邊　□ 誰問就順著誰講（所以人類要保留最終判斷權！）</div>
+      </div>
+
+      <div class="section" style="background: var(--green-soft); border-color: #86efac;">
+        <div class="section-title"><span class="badge badge-after">After 分別簽署</span> 三、《AI 使用宣言》＆ 完整《AI 創作五大公約》</div>
+        <div style="font-weight:700; margin-bottom:2px;">📜 《AI 使用宣言》（學習誠信）</div>
+        <ul class="check-list">
+          <li>□ 先想先做再用 AI，不把大腦外包、不整段複製貼上當作自己的作業。</li>
+          <li>□ 對 AI 回答保持懷疑並二次查證；絕不把真實姓名、班級或人臉照片輸入 AI。</li>
+        </ul>
+        <div style="font-weight:700; margin:6px 0 2px;">🛡️ 《AI 創作五大公約》（缺一不可）</div>
+        <ul class="check-list">
+          <li>□ <strong>1. 尊重著作權與原創</strong>：不直接搬運或冒用他人創意作品。</li>
+          <li>□ <strong>2. 不生成傷害、不實或不當內容</strong>：不拿 AI 製作惡意或誤導資訊。</li>
+          <li>□ <strong>3. 對網路圖片與 AI 結果保持查證</strong>：學會辨識真偽不輕信。</li>
+          <li>□ <strong>4. 公開透明標示 AI 協作</strong>：誠實註明「AI 共創 / AI Generated」，不抹除來源或浮水印。</li>
+          <li>□ <strong>5. 尊重肖像與隱私權益</strong>：不使用他人照片或不實合成圖片。</li>
+        </ul>
+        <div style="margin-top:6px; font-weight:700;">重溪第 ______ 組 全體組員宣誓遵守！（未滿 13 歲一律使用教師管理工作站）</div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>重溪國小「人文生態 × 科技創客」學習單 01（去識別化組別版）</span>
+      <span>財團法人台灣大哥大基金會 AI 苗圃陪跑計畫支持｜第 1 頁／共 6 頁</span>
+    </div>
+  </section>
+
+  <!-- 學習單 02 -->
+  <section class="sheet">
+    <div>
+      <div class="header">
+        <div>
+          <span class="tag">學習單 02｜第 2 堂</span>
+          <h1>重溪生態動物雙軌探究與角色選定</h1>
+        </div>
+        <div class="meta-box">
+          組別：重溪第 ______ 組<br />
+          對話標題：____－第2堂－動物查證
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="badge badge-before">Before 課前/圖卡觀察</span> 一、不開 AI 的第一手觀察（含點選式鷹架框）</div>
+        <div><strong>圈選動物</strong>：□校犬/貓 □陸龜 □獨角仙 □雞鴨鵝 □兔子 □其他：________</div>
+        <div class="grid-2" style="margin-top:4px;">
+          <div>
+            <div><strong>外觀 3 特徵</strong>（參考詞：甲殼/羽毛/觸角/斑紋）：</div>
+            <div class="line-input"></div>
+            <div class="line-input"></div>
+            <div class="line-input"></div>
+            <div><strong>聚焦追問（中段生選填：我最不確定的 1 個習性問題）</strong>：</div>
+            <div class="line-input"></div>
+          </div>
+          <div>
+            <strong>手繪觀察輪廓框</strong>
+            <div class="draw-box tall">先用鉛筆畫出動物招牌特徵</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="badge badge-with">With 語音＋查證/提取教練</span> 二、Typeless 口述與三欄表查證</div>
+        <div>1. 經由 ChatGPT 補充且查證確認正確的 2 個知識：________________________________________</div>
+        <div class="line-input"></div>
+        <div>2. <strong>我採用／拒絕 AI 哪一個說法及理由</strong>：________________________________________________</div>
+        <div>3. <strong>提取小測驗自檢</strong>：□ 一次答對 AI 的提問　□ 查證後修正答對</div>
+      </div>
+
+      <div class="section" style="background: var(--amber-soft); border-color: #fcd34d;">
+        <div class="section-title" style="color: var(--amber);"><span class="badge badge-after">After 互評與成長反思</span> 三、Padlet 跨組觀摩與專題拍板</div>
+        <div>• 從別組 Padlet 貼文學到的亮點：________________________________________________________</div>
+        <div style="margin-top:4px;"><strong>★ 本組拍板製作「3D 生態動物 Logo」的代表動物</strong>：____________________________________</div>
+        <div style="margin-top:4px;"><strong>🌱 成長反思</strong>：我還沒搞懂或沒做到的是 ____________，下一次要試 ____________。</div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>重溪國小「人文生態 × 科技創客」學習單 02（去識別化組別版）</span>
+      <span>財團法人台灣大哥大基金會 AI 苗圃陪跑計畫支持｜第 2 頁／共 6 頁</span>
+    </div>
+  </section>
+
+  <!-- 學習單 03 -->
+  <section class="sheet">
+    <div>
+      <div class="header">
+        <div>
+          <span class="tag">學習單 03｜第 3 堂</span>
+          <h1>美感觀察、同理訪談 ＆ 生態動物 Logo 構思單</h1>
+        </div>
+        <div class="meta-box">
+          組別：重溪第 ______ 組<br />
+          對話標題：____－第3堂－Logo顧問
+        </div>
+      </div>
+
+      <div class="section" style="background:#f0fdf4; border-color:#86efac;">
+        <div class="section-title"><span class="badge badge-before">Before 美感觀察 8 分</span> 一、先觀察欣賞校園生活美感</div>
+        <div class="grid-4" style="font-size:12px;">
+          <div><strong>色彩</strong>：________</div>
+          <div><strong>形狀</strong>：________</div>
+          <div><strong>材質</strong>：________</div>
+          <div><strong>感受</strong>：________</div>
+        </div>
+        <div style="margin-top:4px;">我要把這項生活觀察放進 Logo 設計：________________________________________________</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="badge badge-before">Before 同理訪談 → HMW</span> 二、兩人角色扮演訪談（蒐集 3 則來賓原話）</div>
+        <div>①「____________________」 ②「____________________」 ③「____________________」</div>
+        <div style="margin-top:4px;"><strong>HMW 問句</strong>：我們如何讓（ <u>來賓</u> ）在（ __________ 時 ），能（ ________________________ ）？</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="badge badge-with">Before → With 2草圖＋比較教練</span> 三、手繪 2 草圖與 AI 比較建議</div>
+        <div class="grid-2">
+          <div class="draw-box">草圖 A（圓形徽章風）</div>
+          <div class="draw-box">草圖 B（幾何剪影風）</div>
+        </div>
+        <div style="margin-top:4px;"><strong>我採用／拒絕 AI 比較建議及理由</strong>：____________________________________________________</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="badge badge-after">After 定案與成長反思</span> 四、最終定案版 Logo 線條圖（筆畫夠粗，供課前向量化）</div>
+        <div class="draw-box tall" style="min-height:102px;">定案版動物 Logo（第 4 堂雷雕與第 5 堂 3D 模板依據）</div>
+        <div style="margin-top:4px;"><strong>🌱 成長反思</strong>：我還沒做到，但下一次要試 ____________________________________________</div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>重溪國小「人文生態 × 科技創客」學習單 03（去識別化組別版）</span>
+      <span>財團法人台灣大哥大基金會 AI 苗圃陪跑計畫支持｜第 3 頁／共 6 頁</span>
+    </div>
+  </section>
+
+  <!-- 學習單 04 -->
+  <section class="sheet">
+    <div>
+      <div class="header">
+        <div>
+          <span class="tag">學習單 04｜第 4–6 堂</span>
+          <h1>雷雕銘牌與 3D 動物模型實測修模檢核表</h1>
+        </div>
+        <div class="meta-box">
+          組別：重溪第 ______ 組<br />
+          對話標題：____－第4/5/6堂
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="badge badge-with">第 4 堂 雷雕銘牌</span> 一、展示底座規劃與標題取捨</div>
+        <div>• 底座尺寸：10 × 6 cm（實測 ____ × ____ cm）｜ 我挑選 AI 哪一版標題及修改原因：________________</div>
+        <div>• 底座角落已標示「AI 共創」？ □ 是 ｜ 實雕文字清晰度：□ 清楚 □ 下次線條需加粗</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="badge badge-with">第 5 堂 3D 結構診斷＋費曼</span> 二、幾何拆解與模型結構取捨</div>
+        <div>• 幾何拆解：____________________ ｜ <strong>我採用／拒絕 AI 結構建議的理由</strong>：____________________</div>
+        <div>• 費曼小老師檢核：我已能向組員講出「為何這樣改才好印」 □ 完成 ｜ 切片預估：____ 分／____ 克</div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="badge badge-after">第 6 堂 開箱實測</span> 三、「AI 建議 vs. 實品落差」與課後 v2 補印記錄</div>
+        <table class="simple">
+          <thead>
+            <tr>
+              <th style="width:28%;">檢查項目</th>
+              <th style="width:24%;">實測結果</th>
+              <th>落差原因 ＆ 打磨／課後 v2 修改毫米數</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>擺上雷雕底座穩不穩？</td><td>□ 穩固　□ 會搖晃</td><td></td></tr>
+            <tr><td>1 公尺外認得出特徵嗎？</td><td>□ 清楚　□ 太細模糊</td><td></td></tr>
+            <tr><td>支撐留疤或脆斷情形？</td><td>□ 良好　□ 需修整</td><td></td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:4px;"><strong>🌱 成長反思</strong>：這件沒做好的地方是 ____________，下次（或課後 v2）要試 ____________。</div>
+      </div>
+
+      <div class="section" style="background: var(--green-soft); border-color: #86efac;">
+        <div class="section-title"><span class="badge badge-with">第 6 堂 Typeless 原句對照</span> 四、口述忠實整理的 120 字介紹文（確認無 AI 編造）</div>
+        <div class="line-input"></div>
+        <div class="line-input"></div>
+        <div class="line-input"></div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>重溪國小「人文生態 × 科技創客」學習單 04（去識別化組別版）</span>
+      <span>財團法人台灣大哥大基金會 AI 苗圃陪跑計畫支持｜第 4 頁／共 6 頁</span>
+    </div>
+  </section>
+
+  <!-- 學習單 05 -->
+  <section class="sheet">
+    <div>
+      <div class="header">
+        <div>
+          <span class="tag">學習單 05｜第 7–8 堂</span>
+          <h1>美感網頁 PRD（含不做什麼）＆ 五項逐條除錯卡</h1>
+        </div>
+        <div class="meta-box">
+          組別：重溪第 ______ 組<br />
+          對話標題：____－第7/8堂
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="badge badge-before">第 7 堂 美感觀察＋PRD</span> 一、生活美感配色與固定 PRD 卡（限最多 2 功能）</div>
+        <div class="grid-2">
+          <div>
+            <div><strong>美感配色靈感</strong>（色彩/材質/感受）：________________</div>
+            <div><strong>核心任務</strong>：________________________________</div>
+            <div><strong>功能（限 2 項）</strong>：□ 4步驟歷程 □ 2題快問答 □ 修模對照</div>
+            <div style="color:#991b1b;"><strong>負向邊界</strong>：□不登入 □不收個資 □不放廣告音效</div>
+            <div><strong>三項測試</strong>：□能完成 □知下一步 □守邊界</div>
+          </div>
+          <div>
+            <strong>手機版網頁草圖（最多 3 區塊）</strong>
+            <div class="draw-box tall" style="min-height:95px;">畫出標題、3D 歷程區、互動問答區</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="badge badge-with">第 8 堂 PRD 五項逐條勾檢</span> 二、比較教練：逐條比對「原 PRD vs. 網頁成品」</div>
+        <table class="simple">
+          <thead>
+            <tr>
+              <th style="width:28%;">PRD 檢查項目</th>
+              <th style="width:18%;">符合？</th>
+              <th>若不符合／下一版怎麼修？</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1. 使用者對象明確</td><td>□是 □否</td><td></td></tr>
+            <tr><td>2. 核心任務可順利完成</td><td>□是 □否</td><td></td></tr>
+            <tr><td>3. 功能 ≤ 2 項未超標</td><td>□是 □否</td><td></td></tr>
+            <tr><td>4. RWD 手機版與繁中台灣用語</td><td>□是 □否</td><td></td></tr>
+            <tr><td>5. 負向邊界未被 AI 偷加破壞</td><td>□是 □否</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="badge badge-after">第 8 堂 只修 2 個缺口</span> 三、局部修改指令紀錄 ＆ 人機分工反思</div>
+        <div>• 缺口 1 局部指令：____________________________________________________________________</div>
+        <div>• 缺口 2 局部指令：____________________________________________________________________</div>
+        <div style="margin-top:4px;"><strong>人機分工與成長反思</strong>：自己決定 ____ % ／ AI 實現 ____ % ｜ 下次想再試 ____________________</div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>重溪國小「人文生態 × 科技創客」學習單 05（去識別化組別版）</span>
+      <span>財團法人台灣大哥大基金會 AI 苗圃陪跑計畫支持｜第 5 頁／共 6 頁</span>
+    </div>
+  </section>
+
+  <!-- 學習單 06 -->
+  <section class="sheet">
+    <div>
+      <div class="header">
+        <div>
+          <span class="tag">學習單 06｜第 9–10 堂</span>
+          <h1>極簡簡報大綱、成長心態 ＆ 期末滿意度回饋表</h1>
+        </div>
+        <div class="meta-box">
+          組別：重溪第 ______ 組<br />
+          對話標題：____－第9堂－來賓簡報
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title"><span class="badge badge-before">第 9 堂 6 頁極簡大綱</span> 一、每頁 ≤ 35 字（課內完成 P1、P4 樣稿，餘課間補齊）</div>
+        <table class="simple">
+          <tbody>
+            <tr>
+              <td style="width:50%;"><strong>P1 封面開場（課內樣稿）</strong>：</td>
+              <td style="width:50%;"><strong>P2 動物雙軌觀察</strong>：</td>
+            </tr>
+            <tr>
+              <td><strong>P3 Logo 美感與設計巧思</strong>：</td>
+              <td><strong>P4 3D 修模前後對照（課內樣稿）</strong>：</td>
+            </tr>
+            <tr>
+              <td><strong>P5 AI 對話導覽網頁（QR）</strong>：</td>
+              <td><strong>P6 守護行動（標註基金會）</strong>：</td>
+            </tr>
+          </tbody>
+        </table>
+        <div style="margin-top:4px;"><strong>同伴試講回饋</strong>：「你已經嘗試 ____________________，下一步可以 ____________________。」</div>
+      </div>
+
+      <div class="section" style="background: var(--green-soft); border-color: #86efac;">
+        <div class="section-title"><span class="badge badge-after">第 10 堂 期末獨立自評</span> 二、學習滿意度與「沒有 AI 我會什麼」自評表（附件二佐證）</div>
+        <table class="simple" style="background:#fff;">
+          <thead>
+            <tr>
+              <th>學習檢核題目（1 分＝非常不同意，5 分＝非常同意）</th>
+              <th style="width:24%; text-align:center;">請圈選分數</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1. 我學會先想先做再問 AI，並分辨學習與生產力模式</td><td style="text-align:center;">1　2　3　4　5</td></tr>
+            <tr><td>2. 我學會從美感與訪談出發，設計並改良 3D 動物 Logo</td><td style="text-align:center;">1　2　3　4　5</td></tr>
+            <tr><td>3. 我學會寫 PRD 與負向邊界，並對話局部除錯修改網頁</td><td style="text-align:center;">1　2　3　4　5</td></tr>
+            <tr><td>4. 我能不看逐字稿，結合簡報與實品向來賓介紹重溪生態</td><td style="text-align:center;">1　2　3　4　5</td></tr>
+            <tr><td>5. 整體而言，我非常喜歡這 10 堂「AI 苗圃創客課」</td><td style="text-align:center;">1　2　3　4　5</td></tr>
+          </tbody>
+        </table>
+        <div style="margin-top:5px;"><strong>★ 沒有靠 AI 幫忙，這學期我自己真正學會的一件事</strong>：______________________________________</div>
+        <div style="margin-top:4px;"><strong>★ 我還沒做到，但以後還想繼續試試看的是</strong>：____________________________________________</div>
+        <div style="margin-top:4px;"><strong>★ 想對支持這堂課的台灣大哥大基金會說的一句話</strong>：________________________________________</div>
+      </div>
+    </div>
+    <div class="footer">
+      <span>重溪國小「人文生態 × 科技創客」學習單 06（去識別化組別版）</span>
+      <span>財團法人台灣大哥大基金會 AI 苗圃陪跑計畫支持｜第 6 頁／共 6 頁</span>
+    </div>
+  </section>
+
+</body>
+</html>

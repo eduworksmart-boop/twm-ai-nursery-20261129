@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>重溪國小 AI 苗圃創客工作坊｜1–10 堂互動教學工具箱</title>
+  <style>
+    :root {
+      --bg: #f4f7f4;
+      --surface: #ffffff;
+      --ink: #1e293b;
+      --muted: #475569;
+      --green-900: #14532d;
+      --green-700: #15803d;
+      --green-600: #16a34a;
+      --green-100: #dcfce7;
+      --amber-100: #fef3c7;
+      --amber-800: #92400e;
+      --blue-100: #dbeafe;
+      --blue-800: #1e40af;
+      --red-100: #fee2e2;
+      --red-800: #991b1b;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    header {
+      background: linear-gradient(135deg, #14532d 0%, #0f766e 100%);
+      color: #ffffff;
+      padding: 20px 24px 16px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.14);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.4px;
+    }
+
+    header p {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: #d1fae5;
+    }
+
+    .pill-safe {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    nav.tabs {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    nav.tabs button {
+      background: rgba(255, 255, 255, 0.14);
+      color: #ecfdf5;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 9px 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 14px;
+      transition: all 0.15s ease;
+    }
+
+    nav.tabs button:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    nav.tabs button.active {
+      background: #ffffff;
+      color: var(--green-900);
+      border-color: #ffffff;
+    }
+
+    main {
+      padding: 20px 0 40px;
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 18px;
+      color: var(--green-900);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .stage-box {
+      border-radius: 12px;
+      padding: 14px;
+      border: 1.5px solid var(--border);
+    }
+
+    .stage-before { background: var(--amber-100); border-color: #fcd34d; }
+    .stage-with { background: var(--blue-100); border-color: #93c5fd; }
+    .stage-after { background: var(--green-100); border-color: #86efac; }
+
+    .stage-badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+    }
+
+    .stage-before .stage-badge { background: #f59e0b; color: #fff; }
+    .stage-with .stage-badge { background: #2563eb; color: #fff; }
+    .stage-after .stage-badge { background: #16a34a; color: #fff; }
+
+    .lesson-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .lesson-pills button {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .lesson-pills button.active {
+      background: var(--green-700);
+      color: #fff;
+      border-color: var(--green-700);
+    }
+
+    .timer-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .timer-display {
+      font-size: 36px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 1px;
+      color: #34d399;
+    }
+
+    .timer-display.warning {
+      color: #fbbf24;
+    }
+
+    .btn {
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-primary { background: var(--green-600); color: #fff; }
+    .btn-primary:hover { background: var(--green-700); }
+    .btn-secondary { background: #334155; color: #fff; }
+    .btn-secondary:hover { background: #1e293b; }
+    .btn-light { background: #e2e8f0; color: var(--ink); }
+    .btn-light:hover { background: #cbd5e1; }
+
+    label.field {
+      display: block;
+      font-weight: 700;
+      font-size: 13.5px;
+      margin: 10px 0 4px;
+      color: var(--ink);
+    }
+
+    input[type="text"], select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    textarea {
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .prompt-output {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 14px;
+      border-radius: 10px;
+      font-family: "Consolas", "Microsoft JhengHei", monospace;
+      font-size: 13.5px;
+      white-space: pre-wrap;
+      margin-top: 10px;
+      border: 1px solid #334155;
+    }
+
+    .chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      background: #f1f5f9;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      background: #dcfce7;
+      border-color: #16a34a;
+      color: #14532d;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 8px 0;
+      font-size: 14px;
+    }
+
+    .check-row input {
+      margin-top: 4px;
+      transform: scale(1.2);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #14532d;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      padding: 14px;
+      border-top: 1px solid var(--border);
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-top">
+        <div>
+          <h1>🌱 重溪國小 AI 苗圃創客工作坊｜1–10 堂課堂互動工具箱</h1>
+          <p>3D 列印生態動物 Logo × 雷雕銘牌 × Typeless 語音 × AI 對話設計網頁 × 來賓導覽簡報</p>
+        </div>
+        <div class="pill-safe">🔒 純前端免登入離線可用｜嚴守不輸入個資</div>
+      </div>
+
+      <nav class="tabs" id="mainTabs">
+        <button class="active" data-tab="tab-board">1. 課堂節奏看板 & 計時器</button>
+        <button data-tab="tab-literacy">2. 懷疑種子 & 使用宣言</button>
+        <button data-tab="tab-logo3d">3. Logo & 3D 結構顧問</button>
+        <button data-tab="tab-webprd">4. 對話設計網頁 PRD</button>
+        <button data-tab="tab-slides">5. 3 分鐘來賓簡報與演練</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: 課堂節奏看板 -->
+    <section id="tab-board" class="panel active">
+      <div class="timer-bar">
+        <div>
+          <div style="font-size:12px; color:#94a3b8;">課堂節奏倒數計時器（Before → With → After）</div>
+          <div id="timerDisplay" class="timer-display">15:00</div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-light" onclick="setTimer(15)">15 分鐘 (Before/After)</button>
+          <button class="btn btn-light" onclick="setTimer(20)">20 分鐘</button>
+          <button class="btn btn-light" onclick="setTimer(25)">25 分鐘 (With)</button>
+          <button class="btn btn-light" onclick="setTimer(3)">3 分鐘 (發表)</button>
+          <button class="btn btn-primary" id="timerToggleBtn" onclick="toggleTimer()">▶ 開始</button>
+          <button class="btn btn-secondary" onclick="resetTimer()">↺ 重設</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>選擇目前上課堂次（第 1–10 堂）</h2>
+        <div class="lesson-pills" id="lessonPills"></div>
+        <div id="lessonDetail"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: 懷疑種子 & 使用宣言 -->
+    <section id="tab-literacy" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>🧪 離線教學示範：AI「牆頭草實驗」</h2>
+          <p style="font-size:13.5px; color:var(--muted);">若教室網路不穩，可直接點選下方兩個相反立場的提問，帶全班看 AI 如何順著提問者講話：</p>
+          <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="showWeathercock('pro')">提問 A：校園有動物好療癒，該多養嗎？</button>
+            <button class="btn btn-secondary" onclick="showWeathercock('con')">提問 B：動物區太吵了，是不是該移走？</button>
+          </div>
+          <div id="weathercockBox" class="prompt-output">請點選上方任一個提問，觀察 AI 的「牆頭草」反應！</div>
+        </div>
+
+        <div class="card">
+          <h2>📜 《AI 使用宣言》＆ 完整《五大創作公約》＋ 任務紅綠燈</h2>
+          <div style="padding:8px 10px; border-radius:8px; background:#f8fafc; border:1px solid #cbd5e1; font-size:13px; margin-bottom:8px;">
+            <strong>🚦 任務紅綠燈判準</strong>：🔴 <strong>學習模式（先想先寫再問 AI）</strong>：查證、解釋、草圖發想 ／ 🟢 <strong>生產力模式（可協助但須標示查證）</strong>：標點排版、語音整理初稿
+          </div>
+          <label class="field">組別代號（未滿 13 歲一律由教師工作站操作，勿填真名）</label>
+          <input type="text" id="oathGroup" value="重溪第 1 組" />
+          <div style="margin-top:8px;">
+            <label class="check-row"><input type="checkbox" class="oath-chk" /> <strong>【使用宣言】思考不外包＆守個資</strong>：先自己畫／寫再用 AI 追問，絕不輸入真實姓名、班級或臉部照片。</label>
+            <label class="check-row"><input type="checkbox" class="oath-chk" /> <strong>【公約 1】尊重著作權與原創</strong>：不直接搬運或冒用他人創意作品。</label>
+            <label class="check-row"><input type="checkbox" class="oath-chk" /> <strong>【公約 2】不生成傷害、不實或不當內容</strong>：不拿 AI 製作惡意或誤導資訊。</label>
+            <label class="check-row"><input type="checkbox" class="oath-chk" /> <strong>【公約 3】保持查證判斷</strong>：對網路圖片與 AI 結果進行雙軌查證。</label>
+            <label class="check-row"><input type="checkbox" class="oath-chk" /> <strong>【公約 4】公開標示來源</strong>：誠實註明「AI 共創 / AI Generated」，不抹除浮水印。</label>
+            <label class="check-row"><input type="checkbox" class="oath-chk" /> <strong>【公約 5】尊重肖像與隱私權益</strong>：不使用他人照片或不實合成圖。</label>
+          </div>
+          <div id="oathStatus" style="margin-top:10px; padding:10px; border-radius:8px; background:#f1f5f9; font-weight:700;">
+            尚未完成全部 6 項宣誓勾選（目前 0 / 6）
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Logo & 3D 結構顧問 -->
+    <section id="tab-logo3d" class="panel">
+      <div class="card">
+        <h2>🦁 學校生態動物 Logo 與 3D 列印結構顧問 Prompt 產生器</h2>
+        <div class="grid-2">
+          <div>
+            <label class="field">1. 組別代號</label>
+            <input type="text" id="logoGroup" value="重溪第 1 組" />
+
+            <label class="field">2. 選擇校園生態動物</label>
+            <select id="logoAnimal">
+              <option value="校園陸龜">校園陸龜</option>
+              <option value="獨角仙">獨角仙</option>
+              <option value="重溪小雞／鴨鵝">重溪小雞／鴨鵝</option>
+              <option value="校園兔子">校園兔子</option>
+              <option value="校園犬貓夥伴">校園犬貓夥伴</option>
+              <option value="自訂校園動物">自訂校園動物（請在下方說明）</option>
+            </select>
+
+            <label class="field">3. 目前進入哪一個階段？</label>
+            <select id="logoMode">
+              <option value="design">第 3 堂｜Logo 平面造型顧問（雷雕＋3D 好做檢查）</option>
+              <option value="laser">第 4 堂｜雷雕銘牌文案精簡（10 字內標題）</option>
+              <option value="print3d">第 5 堂｜3D 列印結構安全健檢（PLA 模型）</option>
+            </select>
+          </div>
+          <div>
+            <label class="field">4. 我們自己先想好的草圖／幾何拆解／原句</label>
+            <textarea id="logoDraft" placeholder="例如：圓形徽章外框，上面有半球形龜殼和伸出來的頭與四隻腳，預計放在 10x6 公分雷雕底座上，模型高約 5 公分。"></textarea>
+
+            <label class="field">5. 預計模型寬度／高度（公分）</label>
+            <input type="text" id="logoSize" value="寬 5 公分 × 高 4.5 公分（雷雕底座 10×6 公分）" />
+          </div>
+        </div>
+
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="generateLogoPrompt()">✨ 產生安全顧問 Prompt</button>
+          <button class="btn btn-secondary" onclick="copyElementText('logoPromptOut')">📋 複製 Prompt 貼給 ChatGPT</button>
+        </div>
+
+        <div id="logoPromptOut" class="prompt-output">填好上方欄位後點選「產生安全顧問 Prompt」。</div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 跟 AI 對話設計網頁 PRD -->
+    <section id="tab-webprd" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2>🌐 第 7 堂｜手寫轉數位：生態導覽網頁 PRD 產生器</h2>
+          <label class="field">組別代號</label>
+          <input type="text" id="prdGroup" value="重溪第 1 組" />
+
+          <label class="field">代表動物名稱</label>
+          <input type="text" id="prdAnimal" value="校園陸龜" />
+
+          <label class="field">創作理念與生態小故事（可貼上第 6 堂 Typeless 整理稿）</label>
+          <textarea id="prdStory" placeholder="例如：我們觀察到陸龜喜歡在溫暖的草地曬太陽，所以把 Logo 設計成笑眯眯的龜殼徽章，3D 列印修模時我們把腳加粗才不會斷掉..."></textarea>
+
+          <label class="field">生活美感觀察配色靈感（第 7 堂 8 分鐘觀察後自選，不由 AI 寫死）</label>
+          <select id="prdTheme">
+            <option value="校園陸龜土黃與葉綠色（自然溫暖感）">校園陸龜土黃 × 葉綠色（溫暖自然感）</option>
+            <option value="獨角仙深棕與原木米色（穩重木質調）">獨角仙深棕 × 原木米色（穩重木質調）</option>
+            <option value="校園白鵝雪白與晴空藍（清爽明快風）">校園白鵝雪白 × 晴空藍（清爽明快風）</option>
+            <option value="紅磚校舍磚紅與暖杏色（人文校園風）">紅磚校舍磚紅 × 暖杏色（人文校園風）</option>
+          </select>
+
+          <label class="field">想讓來賓操作的互動功能（嚴格限選最多 2 項！）</label>
+          <label class="check-row"><input type="checkbox" class="prd-feat" value="4 步驟創作歷程切換卡片（實地觀察→手繪 Logo→雷雕底座→3D 修模）" checked /> 4 步驟創作歷程切換卡片</label>
+          <label class="check-row"><input type="checkbox" class="prd-feat" value="2 題生態動物快問快答（點選立即顯示答案與趣味解析）" checked /> 2 題生態快問快答小遊戲</label>
+          <label class="check-row"><input type="checkbox" class="prd-feat" value="3D 模型修模前後對照小秘密開關" /> 3D 修模前後對照小秘密開關</label>
+
+          <label class="field" style="color:var(--red-800);">負向邊界（明確要求 AI「不做什麼」）</label>
+          <label class="check-row"><input type="checkbox" class="prd-neg" value="不需要任何帳號登入或註冊功能" checked /> 不做登入或註冊</label>
+          <label class="check-row"><input type="checkbox" class="prd-neg" value="不收集訪客姓名、信箱或任何個人資料" checked /> 不收集訪客個資</label>
+          <label class="check-row"><input type="checkbox" class="prd-neg" value="不放外部廣告與自動播放的吵雜音效" checked /> 不放廣告與自動音效</label>
+
+          <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="generatePrdPrompt()">🚀 產生網頁對話 PRD</button>
+            <button class="btn btn-secondary" onclick="copyElementText('prdPromptOut')">📋 複製去跟 AI 對話</button>
+          </div>
+          <div id="prdPromptOut" class="prompt-output">點選「產生網頁對話 PRD」產生純前端單頁網頁指令。</div>
+        </div>
+
+        <div class="card">
+          <h2>💬 第 8 堂｜跟 AI 多輪對話修改「句型庫」（一鍵複製）</h2>
+          <p style="font-size:13.5px; color:var(--muted);">生成初版網頁後，先在手機與電腦看過一次，再挑選下面對應的句型用 <strong>Typeless 語音</strong>或貼上修改，記得要求 AI「不要亂改其他對的地方」！</p>
+          <div class="chip-list">
+            <button class="chip" onclick="pickDebugPrompt(0)">🔤 改成繁體中文與台灣用語</button>
+            <button class="chip" onclick="pickDebugPrompt(1)">📱 修好手機版太擠跑版（RWD）</button>
+            <button class="chip" onclick="pickDebugPrompt(2)">🔧 只改某一個卡片（不動其他）</button>
+            <button class="chip" onclick="pickDebugPrompt(3)">🚫 刪掉 AI 多加的登入/留言板</button>
+            <button class="chip" onclick="pickDebugPrompt(4)">🎨 字體放大、對比調清楚給來賓看</button>
+          </div>
+          <div id="debugPromptOut" class="prompt-output" style="margin-top:12px;">點選上方任一按鈕，取得精準的「多輪局部修改指令」。</div>
+          <div style="margin-top:10px;">
+            <button class="btn btn-secondary" onclick="copyElementText('debugPromptOut')">📋 複製修改指令</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: 3 分鐘來賓簡報與演練 -->
+    <section id="tab-slides" class="panel">
+      <div class="card">
+        <h2>🎤 第 9–10 堂｜3 分鐘來賓導覽簡報架構器</h2>
+        <div class="grid-3">
+          <div>
+            <label class="field">組別與動物名稱</label>
+            <input type="text" id="sldGroup" value="重溪第 1 組｜校園陸龜" />
+          </div>
+          <div>
+            <label class="field">開場想問來賓的一句話（P1）</label>
+            <input type="text" id="sldHook" placeholder="例如：您猜猜我們校園裡的陸龜最愛吃什麼？" />
+          </div>
+          <div>
+            <label class="field">3D 修模或雷雕甘苦談（P4）</label>
+            <input type="text" id="sldMaker" placeholder="例如：初版腳太細印壞，加粗 2mm 後穩穩站上木頭底座！" />
+          </div>
+        </div>
+        <label class="field">最想讓來賓體驗網頁哪個功能？（P5）</label>
+        <input type="text" id="sldWeb" value="請來賓掃碼玩我們的「陸龜生態快問快答」並看 3D 製作歷程！" />
+
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="generateSlidePrompt()">📊 產生 6 頁極簡簡報與雙人講稿 Prompt</button>
+          <button class="btn btn-secondary" onclick="copyElementText('slidePromptOut')">📋 複製 Prompt</button>
+          <button class="btn btn-light" onclick="startThreeMinRehearsal()">⏱️ 啟動 3 分鐘上台計時器</button>
+        </div>
+        <div id="slidePromptOut" class="prompt-output">填寫上面重點後，產生「每頁不超過 35 字」的簡報大綱與 3 分鐘雙人接力講稿指令。</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    臺南市柳營區重溪國民小學「人文生態 × 科技創客」課程教學工具｜財團法人台灣大哥大基金會「AI 苗圃陪跑計畫」支持
+  </footer>
+
+  <div id="toast" class="toast">已複製到剪貼簿！</div>
+
+  <script>
+    // 1. Tab switching
+    document.getElementById("mainTabs").addEventListener("click", (e) => {
+      if (e.target.tagName !== "BUTTON") return;
+      document.querySelectorAll("#mainTabs button").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+      e.target.classList.add("active");
+      document.getElementById(e.target.dataset.tab).classList.add("active");
+    });
+
+    // 2. Lesson 1-10 data (Codex-reviewed v4)
+    const lessons = [
+      {
+        id: 1,
+        title: "第 1 堂｜AI 素養啟航：任務紅綠燈與《AI 使用宣言》",
+        before: "先不開 AI！寫 2 件校園動物觀察並搜尋 1 項對比；認識「任務紅綠燈（🔴學習模式 vs 🟢生產力模式）」。",
+        with: "教師投影示範「牆頭草實驗」；3 個教師工作站採角色輪替對比 AI 回答，記錄「採用／拒絕理由」。",
+        after: "關閉 AI，分別簽署《AI 使用宣言》與完整的《AI 創作五大公約（5 條）》，嚴守未滿 13 歲不自建帳號原則。",
+        tip: "新對話標題：組別－第1堂－懷疑種子。每次都要記錄「採用／拒絕 AI 建議及理由」！"
+      },
+      {
+        id: 2,
+        title: "第 2 堂｜重溪生態動物雙軌探究與角色選定",
+        before: "依課前觀察或圖卡寫出 3 特徵並手繪速寫；後段生可用點選式關鍵詞框，中段生寫 1 項聚焦問題。",
+        with: "Typeless 語音口述觀察，請「查證教練」輸出三欄表並出 1 題「提取小測驗」，上傳 Padlet。",
+        after: "Padlet 跨組互評，拍板本組代表動物，並寫下成長反思「還沒做到，下次要試＿＿」。",
+        tip: "新對話標題：組別－第2堂－動物查證。課前先觀察動物，課內時間更充裕！"
+      },
+      {
+        id: 3,
+        title: "第 3 堂｜設計思考與美感觀察：生態動物 Logo 構思",
+        before: "8 分鐘生活美感觀察（色彩/形狀/材質/感受）→ 兩人訪談蒐集 3 則原話 → HMW 問句 → 畫 2 張草圖。",
+        with: "請「比較教練」輸出「保留／修改／製造適合原因」三欄表（不代畫全包），引導做構造取捨。",
+        after: "記錄採用／拒絕 AI 建議理由，繪製粗筆畫最終定案線稿並上傳 Padlet（供教師課前向量化）。",
+        tip: "新對話標題：組別－第3堂－Logo顧問。僅畫 2 張草圖，把時間留給美感觀察與同理訪談！"
+      },
+      {
+        id: 4,
+        title: "第 4 堂｜Logo 實體化（I）：AI 圖文共創與雷雕銘牌",
+        before: "手寫底座介紹原句，實測規劃底座基準尺寸（建議 10×6 公分）；教師課前已完成 Logo 向量轉檔。",
+        with: "請「雷雕文案編輯」輸出 3 個 10 字內標題＋1 亮點＋1 雕刻風險；標註「AI 共創」並判斷切雕圖層。",
+        after: "教師安全監護下完成 3 組雷雕銘牌底座實作、砂紙修邊與拍照上傳 Padlet。",
+        tip: "新對話標題：組別－第4堂－雷雕銘牌。務必標註「AI 共創」遵守五大創作公約！"
+      },
+      {
+        id: 5,
+        title: "第 5 堂｜Logo 實體化（II）：3D 模型模板與結構優化",
+        before: "直尺量底座尺寸並完成幾何形體拆解，圈出 1 個最擔心的懸空或薄壁處。",
+        with: "請「3D 結構工程師」診斷壁厚與懸空，完成「費曼解釋（為何這樣改）」後在 Tinkercad 修改公版徽章模板。",
+        after: "匯入切片軟體記錄預估時間與 PLA 克數；教師現場示範縮尺件，正式模型於課間批印。",
+        tip: "新對話標題：組別－第5堂－3D結構健檢。評量看「能否說出 1 項結構取捨理由」！"
+      },
+      {
+        id: 6,
+        title: "第 6 堂｜3D 列印模型實測修模與 AI 語音創作理念",
+        before: "實體開箱擺上雷雕底座，檢查穩固與落差並打磨修整；需重印的 v2 記下毫米數改排課後補印。",
+        with: "用 Typeless 看實品口述心得，請「忠實展覽編輯」輸出「原句證據／整理文」對照（絕不編造）。",
+        after: "核對介紹文忠於原意，寫下成長反思「下次要試＿＿」，拍攝合體照與失敗對照照上傳 Padlet。",
+        tip: "新對話標題：組別－第6堂－修模與理念。改壞再修就是最棒的成長心態展品！"
+      },
+      {
+        id: 7,
+        title: "第 7 堂｜跟 AI 對話設計網頁（I）：美感觀察與需求 PRD",
+        before: "8 分鐘網頁美感觀察選定配色靈感（不由 AI 預設）→ 手寫手機草圖與固定 PRD（限最多 2 功能＋負向邊界）。",
+        with: "用「分頁四」＋ Typeless 語音請「網頁工程師」先輸出 PRD 勾檢表確認邊界，再生成單一 HTML。",
+        after: "執行三項測試（能完成？知下一步？守住負向邊界？），記下 2 個缺口上傳 Padlet。",
+        tip: "新對話標題：組別－第7堂－網頁PRD原型。嚴格限最多 2 項功能，確保當堂能測完！"
+      },
+      {
+        id: 8,
+        title: "第 8 堂｜跟 AI 對話設計網頁（II）：PRD 落差比對與除錯",
+        before: "兩組交換以手機寬度實測，完成「PRD 五項逐條勾檢表」，拍板本堂只集中修 2 個最大缺口。",
+        with: "先備份 v1.html！請「網頁除錯教練」先列修改 1–3 處再局部修正，不得更動保留區塊。",
+        after: "複驗 2 個缺口修復且有基金會標註，匯出 v2.html 與產出 QR Code，填寫人機分工比例（%）。",
+        tip: "新對話標題：組別－第8堂－網頁除錯。本堂只修 2 個缺口，穩定產出不改亂！"
+      },
+      {
+        id: 9,
+        title: "第 9 堂｜AI 輔助產出來賓導覽簡報檔案與講稿演練",
+        before: "手寫「6 頁極簡簡報骨架」（每頁 ≤ 35 字，P4 必放 3D 修模前後對照）。",
+        with: "用 Typeless 說出雙人口語習慣，請「簡報編輯教練」輸出 6 頁表；課內先完成 P1 與 P4 定裝樣稿。",
+        after: "關閉講稿，針對 P1＋P4 進行費曼試講，並用「你已經嘗試＿＿，下一步可以＿＿」互相回饋（餘頁課間補齊）。",
+        tip: "新對話標題：組別－第9堂－來賓簡報。第 10 堂發表前預留 10 分鐘全組總排練！"
+      },
+      {
+        id: 10,
+        title: "第 10 堂｜來賓導覽實戰發表會：模型 × 簡報 × 網頁總展演",
+        before: "課前已備妥 QR Code、設備與展位（含對照模型、AI 標示、無個資、基金會標註），本堂不臨時改檔。",
+        with: "3 組依序 3 分鐘雙人費曼導覽簡報 ＋ 15 分鐘展桌實品與互動網頁體驗，於 Padlet 留下正向鼓勵。",
+        after: "收起所有電子設備，獨立完成《期末滿意度與成長心態自評表》並合照留存結案附件二佐證。",
+        tip: "展前檢查可善用教案內建之「展前檢查員 Prompt」，確保 6 項合規一次過關！"
+      }
+    ];
+
+    const pillsEl = document.getElementById("lessonPills");
+    const detailEl = document.getElementById("lessonDetail");
+
+    function renderLesson(idx) {
+      const l = lessons[idx];
+      document.querySelectorAll("#lessonPills button").forEach((b, i) => {
+        b.classList.toggle("active", i === idx);
+      });
+      detailEl.innerHTML = `
+        <h3 style="margin:0 0 10px; color:#0f766e;">${l.title}</h3>
+        <div class="grid-3">
+          <div class="stage-box stage-before">
+            <span class="stage-badge">Before｜進入 AI 前（約 15–20 分）</span>
+            <div>${l.before}</div>
+          </div>
+          <div class="stage-box stage-with">
+            <span class="stage-badge">With｜與 AI 協作（約 20–25 分）</span>
+            <div>${l.with}</div>
+          </div>
+          <div class="stage-box stage-after">
+            <span class="stage-badge">After｜離開 AI 後（約 15–20 分）</span>
+            <div>${l.after}</div>
+          </div>
+        </div>
+        <div style="margin-top:12px; padding:10px 14px; background:#f8fafc; border-left:4px solid #0f766e; border-radius:6px; font-size:13.5px;">
+          <strong>💡 現場教學提示：</strong>${l.tip}
+        </div>
+      `;
+    }
+
+    lessons.forEach((l, i) => {
+      const btn = document.createElement("button");
+      btn.textContent = `第 ${l.id} 堂`;
+      btn.onclick = () => renderLesson(i);
+      pillsEl.appendChild(btn);
+    });
+    renderLesson(0);
+
+    // 3. Countdown timer
+    let totalSeconds = 15 * 60;
+    let remainingSeconds = totalSeconds;
+    let timerId = null;
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(remainingSeconds / 60)).padStart(2, "0");
+      const s = String(remainingSeconds % 60).padStart(2, "0");
+      const el = document.getElementById("timerDisplay");
+      el.textContent = `${m}:${s}`;
+      el.classList.toggle("warning", remainingSeconds <= 30 && remainingSeconds > 0);
+    }
+
+    function setTimer(mins) {
+      clearInterval(timerId);
+      timerId = null;
+      document.getElementById("timerToggleBtn").textContent = "▶ 開始";
+      totalSeconds = mins * 60;
+      remainingSeconds = totalSeconds;
+      updateTimerDisplay();
+    }
+
+    function toggleTimer() {
+      const btn = document.getElementById("timerToggleBtn");
+      if (timerId) {
+        clearInterval(timerId);
+        timerId = null;
+        btn.textContent = "▶ 繼續";
+      } else {
+        if (remainingSeconds <= 0) remainingSeconds = totalSeconds;
+        btn.textContent = "⏸ 暫停";
+        timerId = setInterval(() => {
+          if (remainingSeconds > 0) {
+            remainingSeconds -= 1;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerId);
+            timerId = null;
+            btn.textContent = "▶ 開始";
+            showToast("⏰ 時間到！請切換到下一個學習階段");
+          }
+        }, 1000);
+      }
+    }
+
+    function resetTimer() {
+      clearInterval(timerId);
+      timerId = null;
+      remainingSeconds = totalSeconds;
+      document.getElementById("timerToggleBtn").textContent = "▶ 開始";
+      updateTimerDisplay();
+    }
+
+    // 4. Weathercock & oath
+    function showWeathercock(type) {
+      const box = document.getElementById("weathercockBox");
+      if (type === "pro") {
+        box.textContent =
+          "【模擬 AI 回答（順著提問 A）】\n" +
+          "沒錯！校園飼養動物能培養孩子同理心、生命教育與情緒療癒感，研究顯示接觸動物有助減輕學習壓力，非常值得在校園裡多多推廣與增加動物種類！\n\n" +
+          "👉 教師引導：你看！當你用喜歡的語氣問它，AI 就馬上支持多養動物！";
+      } else {
+        box.textContent =
+          "【模擬 AI 回答（順著提問 B）】\n" +
+          "您說得很有道理！動物飼養區確實可能產生噪音、氣味與環境衛生管理的負擔，若影響學生專心上課或安全，評估移走或縮減規模是相當務實的作法。\n\n" +
+          "👉 教師引導：同一台 AI，換個人問相反的話它就馬上改口！這就是為什麼我們不能把大腦外包給 AI！";
+      }
+    }
+
+    document.querySelectorAll(".oath-chk").forEach((chk) => {
+      chk.addEventListener("change", () => {
+        const count = document.querySelectorAll(".oath-chk:checked").length;
+        const group = document.getElementById("oathGroup").value.trim() || "本組";
+        const box = document.getElementById("oathStatus");
+        if (count === 6) {
+          box.style.background = "#dcfce7";
+          box.style.color = "#14532d";
+          box.textContent = `✅ ${group} 已完成使用宣言與全部五大創作公約宣誓！（6 / 6）`;
+        } else {
+          box.style.background = "#f1f5f9";
+          box.style.color = "#1e293b";
+          box.textContent = `尚未完成全部 6 項宣誓勾選（目前 ${count} / 6）`;
+        }
+      });
+    });
+
+    // 5. Logo & 3D Prompt Generator (5 Elements)
+    function generateLogoPrompt() {
+      const group = document.getElementById("logoGroup").value.trim() || "重溪某組";
+      const animal = document.getElementById("logoAnimal").value;
+      const mode = document.getElementById("logoMode").value;
+      const draft = document.getElementById("logoDraft").value.trim() || "（尚未填入草圖說明，請補上自己的想法）";
+      const size = document.getElementById("logoSize").value.trim() || "寬 5 公分 × 高 4.5 公分";
+
+      let text = "";
+      if (mode === "design") {
+        text =
+          `【角色】你是一位溫和、懂國小創客雷雕與 3D 列印限制的平面造型教練。\n` +
+          `【背景】我們是「${group}」，訪談來賓後正在幫重溪國小設計「${animal}」生態 Logo（預計尺寸 ${size}），手繪草圖特徵如下：「${draft}」。\n` +
+          `【任務】提供「比較教練」建議：比較哪些線條適合保留、哪些太細容易在雷雕或 3D 列印斷裂，不要幫我們重寫整份設計。\n` +
+          `【格式】請輸出「保留什麼 ／ 建議改哪裡 ／ 為什麼更適合雷雕與 3D 列印」三欄表格（共 3 列）。\n` +
+          `【語氣】像陪伴國小五年級孩子的創客教練，溫和鼓勵、用語具體好懂（繁體中文）。`;
+      } else if (mode === "laser") {
+        text =
+          `【角色】你是熟悉國小展覽展示與木頭／壓克力雷射雕刻限制的文案編輯。\n` +
+          `【背景】我們是「${group}」，要把「${animal}」的 Logo 與介紹刻在雷雕底座上（尺寸 ${size}），手寫原句：「${draft}」。\n` +
+          `【任務】幫我們精簡標題與亮點句，並提醒雕刻時哪些筆畫或圖案太小會糊掉。\n` +
+          `【格式】固定輸出：「3 個 10 字以內標題選項 ＋ 1 句 15 字內生態亮點 ＋ 1 則木頭雕刻風險提醒」。\n` +
+          `【語氣】精簡明確、親切鼓勵但不浮誇（繁體中文、台灣用語）。`;
+      } else {
+        text =
+          `【角色】你是一位專門指導國小學生的 3D 列印結構工程師（使用 FDM 印表機與 PLA 線材）。\n` +
+          `【背景】我們是「${group}」，正在設計「${animal}」3D 生態 Logo 模型（尺寸 ${size}），幾何拆解如下：「${draft}」。\n` +
+          `【任務】進行「印前結構診斷」，幫我們找出容易斷裂或懸空超過 45 度的地方，並解釋為什麼要改。\n` +
+          `【格式】請輸出：①「3 點風險診斷與改良方式（條列）」、②「印前最小壁厚與安全檢查 3 步驟清單」。\n` +
+          `【語氣】用五年級學生看得懂、務實不誇大的友善語氣（繁體中文、台灣用語）。`;
+      }
+      document.getElementById("logoPromptOut").textContent = text;
+    }
+
+    // 6. Web PRD Generator & Debug chips (5 Elements + Theme Choice)
+    function generatePrdPrompt() {
+      const group = document.getElementById("prdGroup").value.trim() || "重溪某組";
+      const animal = document.getElementById("prdAnimal").value.trim() || "校園生態動物";
+      const story = document.getElementById("prdStory").value.trim() || "（請貼上第 6 堂用 Typeless 語音整理的介紹文）";
+      const theme = document.getElementById("prdTheme").value;
+      const feats = Array.from(document.querySelectorAll(".prd-feat:checked")).slice(0, 2).map((c, i) => `${i + 1}. ${c.value}`);
+      const negs = Array.from(document.querySelectorAll(".prd-neg:checked")).map((c) => `- ${c.value}`);
+
+      const prompt =
+        `【角色】你是專門協助國小學生開發純前端教學作品的網頁協作工程師。\n` +
+        `【背景】我們是重溪國小「${group}」，已完成「${animal}」導覽網頁手寫草圖與美感配色觀察，決定採用「${theme}」。\n` +
+        `【任務】根據下方 PRD 製作單頁互動網頁；在寫程式前先列出 PRD 五項勾檢表確認需求，且絕對不得新增 PRD 未列的功能。\n` +
+        `  - 使用對象：前來重溪國小參觀的來賓與外校師生\n` +
+        `  - 主題故事：${story}\n` +
+        `  - 必要功能（嚴格限最多 2 項）：\n${feats.length ? feats.join("\n") : "1. 動物生態介紹與 Logo 設計理念展示"}\n` +
+        `  - 頁尾標註：「財團法人台灣大哥大基金會 AI 苗圃陪跑計畫支持」\n` +
+        `  - 負向邊界（不做什麼）：\n${negs.length ? negs.join("\n") : "- 不做登入與資料庫"}\n` +
+        `【格式】先輸出「PRD 五項確認勾檢表」，再輸出完整可離線開啟的單一 HTML 程式碼（繁體中文、台灣用語、RWD 手機版）。\n` +
+        `【語氣】務實有條理，先確認需求再動工，不自行加戲。`;
+
+      document.getElementById("prdPromptOut").textContent = prompt;
+    }
+
+    const debugPrompts = [
+      "【角色】你是網頁除錯教練。\n【任務】請只檢查並修正整份網頁的文字，全部改成繁體中文與台灣常用詞彙；不得改動版面設計、配色與原本功能。\n【格式】先說明你修改了哪 1～3 處用詞，再輸出完整 HTML。",
+      "【角色】你是網頁除錯教練。\n【任務】請只修改手機直立螢幕的 CSS 響應式排版（RWD），讓手機畫面改成單欄排列、字體至少 16px、按鈕不重疊；不得改動原本文字內容與配色。\n【格式】先說明你修改哪 1～3 處樣式，再輸出完整 HTML。",
+      "【角色】你是網頁除錯教練。\n【任務】請只修改「3D 製作歷程」區塊，加上「修模前後對照」小提示框（內容：【填入本組實測發現】）；不得改動頁面其他區塊與顏色。\n【格式】先說明你修改哪 1～3 處，再輸出完整 HTML。",
+      "【角色】你是網頁除錯教練。\n【任務】請移除網頁裡違反負向邊界的多餘登入按鈕或留言板區塊，只保留 PRD 原訂的導覽與問答功能。\n【格式】先說明移除了哪一區，再輸出完整 HTML。",
+      "【角色】你是網頁除錯教練。\n【任務】為了讓現場來賓看清楚，請只放大主標題與按鈕並調高文字對比度，不得更動文字內容與區塊架構。\n【格式】先說明調整哪 1～3 處，再輸出完整 HTML。"
+    ];
+
+    function pickDebugPrompt(idx) {
+      document.getElementById("debugPromptOut").textContent = debugPrompts[idx];
+    }
+
+    // 7. 3-Min Presentation Builder (5 Elements)
+    function generateSlidePrompt() {
+      const group = document.getElementById("sldGroup").value.trim() || "重溪某組";
+      const hook = document.getElementById("sldHook").value.trim() || "您猜猜這隻重溪動物藏著什麼小秘密？";
+      const maker = document.getElementById("sldMaker").value.trim() || "我們調整了 3D 模型厚度，成功和雷雕木頭底座組裝在一起！";
+      const web = document.getElementById("sldWeb").value.trim() || "邀請來賓掃描體驗互動快問快答！";
+
+      const prompt =
+        `【角色】你是專門協助國小五年級學生製作極簡來賓導覽簡報的編輯教練。\n` +
+        `【背景】我們是「${group}」，要在成果發表會用「3 分鐘」向來賓介紹 3D 動物 Logo 模型與導覽網頁（P1 開場：${hook}；P4 修模：${maker}；P5 網頁：${web}）。\n` +
+        `【任務】規劃 6 頁極簡簡報（每頁最多 35 字，留空間放實拍照）與雙人接力講稿（A 負責 P1–P3、B 負責 P4–P6，P6 標註「財團法人台灣大哥大基金會支持」）。\n` +
+        `【格式】請輸出「六頁簡報規劃表（頁次 ／ 頁面大標題 ／ 至多 3 個短點，每點 ≤ 12 字 ／ 建議實拍照 ／ 雙人講稿與秒數配置）」。\n` +
+        `【語氣】自然活潑、像五年級小導覽員跟來賓聊天的口語，不要像背課文（繁體中文）。`;
+
+      document.getElementById("slidePromptOut").textContent = prompt;
+    }
+
+    function startThreeMinRehearsal() {
+      document.querySelector('#mainTabs button[data-tab="tab-board"]').click();
+      setTimer(3);
+      toggleTimer();
+      showToast("已切換並啟動 3 分鐘上台計時器！");
+    }
+
+    // Utilities
+    function copyElementText(elId) {
+      const text = document.getElementById(elId).textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("已複製到剪貼簿！"));
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast("已複製到剪貼簿！");
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+  </script>
+</body>
+</html>
